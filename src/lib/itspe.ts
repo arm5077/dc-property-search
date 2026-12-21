@@ -4,13 +4,18 @@ import { arcgisQuery, sqlLiteral } from "@/lib/arcgis";
  * Client for the DC Integrated Tax System Public Extract (ITSPE).
  *
  * The dataset is published as a query-only ArcGIS feature service. Note it is a
- * *table* (id 53), not a layer — there is no geometry, so every query sends
+ * *table* (id 0), not a layer — there is no geometry, so every query sends
  * returnGeometry=false and the service rejects spatial parameters.
+ *
+ * DC republishes the extract under a new dated service name from time to time,
+ * and the old one then answers every query with 400 "Invalid URL". The current
+ * service is listed on ArcGIS item 7d5e6cabd2304e779c719a4d5515af77
+ * (https://opendata.dc.gov/maps/7d5e6cabd2304e779c719a4d5515af77_0).
  */
 
 const SERVICE =
-  "https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/OCFO_ITSPE_view_05212026/FeatureServer";
-const TABLE_ID = 53;
+  "https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/ITSPE_08172026/FeatureServer";
+const TABLE_ID = 0;
 const QUERY_URL = `${SERVICE}/${TABLE_ID}/query`;
 
 /** Service-declared maxRecordCount. Asking for more is silently truncated. */

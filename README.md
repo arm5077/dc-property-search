@@ -6,15 +6,16 @@ DC Office of the Chief Financial Officer's Integrated Tax System Public Extract
 
 ## Data source
 
-- **Service:** `https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/OCFO_ITSPE_view_05212026/FeatureServer`
-- **Table id:** `53` — the dataset is a *table*, not a layer. There is no geometry,
+- **Service:** `https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/ITSPE_08172026/FeatureServer`
+- **Table id:** `0` — the dataset is a *table*, not a layer. There is no geometry,
   so all queries pass `returnGeometry=false`.
 - **Capabilities:** `Query` only. `maxRecordCount` is 2000 and pagination is supported.
 - **Refresh:** the extract is regenerated weekly from OTR's public extract file.
 
-The service URL is resolved from ArcGIS item `1476813cbc2d458394ce586ce06d3edd`. If
-DC republishes the extract under a new dated view name, update `SERVICE` in
-`src/lib/itspe.ts`.
+The service URL is resolved from ArcGIS item `7d5e6cabd2304e779c719a4d5515af77`. If
+DC republishes the extract under a new dated service name, update `SERVICE` and
+`TABLE_ID` in `src/lib/itspe.ts` (the August 2026 republish also moved the table
+from id 53 to id 0).
 
 ## How search works
 
